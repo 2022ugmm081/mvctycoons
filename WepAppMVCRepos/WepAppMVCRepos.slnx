@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../DataAccessLibrary/DataAccessLibrary.csproj" />
+  <Project Path="../SessionDemo/SessionDemo.csproj" Id="3416ad4b-a6af-4902-a755-94207c5e430e" />
+  <Project Path="../UserSession/UserSession.csproj" Id="80fc8322-cab2-4181-b72d-5e76b40415d9" />
+  <Project Path="../UserSessionClass/UserSessionClass.csproj" Id="6266e608-f7da-4bb8-826a-8a234b5ae7bf" />
+  <Project Path="../WebApiSQLLite/WebApissms.csproj" Id="5587624f-e006-4adb-bd98-228fafab7196" />
+  <Project Path="../WebAppAPISqlLite/WebAppAPISqlLite.csproj" Id="7e63eb06-1cc5-4094-9660-673a80bc1170" />
+  <Project Path="WepAppMVCRepos.csproj" />
+</Solution>

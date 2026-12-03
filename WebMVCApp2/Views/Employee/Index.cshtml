@@ -1,0 +1,51 @@
+@model IEnumerable<WebMVCApp2.Models.EmployeeDto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h4>Employee</h4>
+<hr />
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>EId</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Department Id</th>
+            <th>Salary</th>
+            <th>Hire Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EId</td>
+                <td>@item.FName</td>
+                <td>@item.LName</td>
+                <td>@item.Email</td>
+                <td>@item.Role</td>
+                <td>@item.DId</td>
+                <td>@item.Salary</td>
+                <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.EId" class="btn btn-sm btn-primary">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.EId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.EId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

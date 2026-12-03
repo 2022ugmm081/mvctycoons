@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../AzureMessagingBusService/AzureMessagingBusService.csproj" Id="1d217b18-b8f1-4f66-b078-921ec9169427" />
+  <Project Path="../BlazorApp/BlazorApp.csproj" Id="20acb1bc-edbd-421a-bd61-5f6355a110f0" />
+  <Project Path="../DataAccessLayer/DataAccessLayer.csproj" Id="7c3c9093-6dbf-44ca-9a0f-78098071a3a6" />
+  <Project Path="../MyWebMVCApp/MyWebMVCApp.csproj" Id="93b415e6-f579-4846-8fc7-ace652b2eb2e" />
+  <Project Path="../WebAPI/WebAPI.csproj" />
+  <Project Path="../WebMVCApp/WebMVCApp.csproj" Id="413f601e-dd01-4788-95dd-4b35b43449ce" />
+  <Project Path="DAL.csproj" />
+</Solution>

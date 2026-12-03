@@ -1,0 +1,25 @@
+﻿@model StudentsDataMVC.Models.StudentModel
+
+<h2>Edit Student</h2>
+
+<form asp-action="EditStudent" method="post">
+
+    <input type="hidden" asp-for="roll" />
+
+    <div class="mb-3">
+        <label asp-for="name"></label>
+        <input asp-for="name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="gender"></label>
+        <input asp-for="gender" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="email"></label>
+        <input asp-for="email" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<StudentsDataMVC.Models.StudentModel>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<h2>Student List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.roll</td>
+                <td>@student.name</td>
+                <td>@student.gender</td>
+                <td>@student.email</td>
+                <td>
+                    <a asp-action="EditStudent"
+                       asp-route-id="@student.roll"
+                       class="btn btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="DetailsStudent"
+                       asp-route-id="@student.roll"
+                       class="btn btn-info">
+                        Details
+                    </a>
+
+                    <a asp-action="DeleteStudent"
+                       asp-route-id="@student.roll"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

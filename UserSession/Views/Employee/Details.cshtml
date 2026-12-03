@@ -1,0 +1,114 @@
+﻿
+@model UserSessionClass.Models.Employee
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-5">
+    @if (Model != null)
+    {
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7 col-md-9">
+
+                <div class="card shadow-lg border-0">
+
+                    <div class="card-header bg-primary text-white p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="mb-1">My Profile</h3>
+                                <small>Employee Information</small>
+                            </div>
+
+                            <span class="badge bg-light text-primary">
+                                @Model.EmpRole
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Employee ID</div>
+                            <div class="col-sm-7">@Model.EmpId</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">First Name</div>
+                            <div class="col-sm-7">@Model.EmpFName</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Surname</div>
+                            <div class="col-sm-7">@Model.EmpLName</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Email</div>
+                            <div class="col-sm-7">@Model.EmpEmail</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Date of Birth</div>
+                            <div class="col-sm-7">
+                                @Model.EmpDob.ToString("dd-MM-yyyy")
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Age</div>
+                            <div class="col-sm-7">@Model.EmpAge</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-5 fw-bold">Mobile</div>
+                            <div class="col-sm-7">@Model.EmpMob</div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-sm-5 fw-bold">Gender</div>
+                            <div class="col-sm-7">@Model.EmpGender</div>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex gap-2 flex-wrap mt-4">
+
+                            <a asp-action="Edit"
+                               asp-controller="Employee"
+                               asp-route-email="@Model.EmpEmail"
+                               class="btn btn-primary">
+                                Update Profile
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-controller="Employee"
+                               asp-route-email="@Model.EmpEmail"
+                               class="btn btn-danger">
+                                Delete Account
+                            </a>
+
+                            <a asp-action="Logout"
+                               asp-controller="Employee"
+                               class="btn btn-secondary">
+                                Logout
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger text-center">
+            Employee details not found.
+        </div>
+    }
+
+</div>

@@ -1,0 +1,39 @@
+@model WebMVCApp.Models.EmployeeDto
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+
+    <h4>Employee</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">EId</dt>
+        <dd class="col-sm-10">@Model.EId</dd>
+
+        <dt class="col-sm-2">First Name</dt>
+        <dd class="col-sm-10">@Model.FName</dd>
+
+        <dt class="col-sm-2">Last Name</dt>
+        <dd class="col-sm-10">@Model.LName</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Email</dd>
+
+        <dt class="col-sm-2">Role</dt>
+        <dd class="col-sm-10">@Model.Role</dd>
+
+        <dt class="col-sm-2">Department Id</dt>
+        <dd class="col-sm-10">@Model.DId</dd>
+
+        <dt class="col-sm-2">Salary</dt>
+        <dd class="col-sm-10">@Model.Salary</dd>
+
+        <dt class="col-sm-2">Hire Date</dt>
+        <dd class="col-sm-10">@Model.HireDate.ToString("yyyy-MM-dd")</dd>
+    </dl>
+</div>
+
+    <a asp-action="Edit" asp-route-id="@Model.EId" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

@@ -1,0 +1,6 @@
+@WebApiSQLLite_HostAddress = http://localhost:5106
+
+GET {{WebApiSQLLite_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

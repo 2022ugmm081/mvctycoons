@@ -1,0 +1,179 @@
+﻿@model UserSession.Models.EmpMVC
+
+@{
+    ViewData["Title"] = "Update User";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Update User</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Edit" asp-controller="Employee" method="post">
+
+                        <!-- User ID -->
+                        <div class="mb-3">
+                            <label asp-for="EmpId" class="form-label">
+                                EmpId
+                            </label>
+
+                            <input asp-for="EmpId"
+                                   class="form-control"
+                                   readonly />
+
+                            <span asp-validation-for="EmpId"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label asp-for="EmpFName" class="form-label">
+                                First Name
+                            </label>
+
+                            <input asp-for="EmpFName"
+                                   class="form-control"
+                                   placeholder="Enter First name" />
+
+                            <span asp-validation-for="EmpFName"
+                                  class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EmpLName" class="form-label">
+                                Last Name
+                            </label>
+
+                            <input asp-for="EmpLName"
+                                   class="form-control"
+                                   placeholder="Enter Last name" />
+
+                            <span asp-validation-for="EmpLName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="EmpEmail" class="form-label">
+                                Email
+                            </label>
+
+                            <input asp-for="EmpEmail"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Enter email" />
+
+                            <span asp-validation-for="EmpEmail"
+                                  class="text-danger"></span>
+                        </div>
+                        <!-- Mob -->
+                        <div class="mb-3">
+                            <label asp-for="EmpMob" class="form-label">
+                                Mobile
+                            </label>
+
+                            <input asp-for="EmpMob"
+                                   type="number"
+                                   class="form-control"
+                                   placeholder="Enter phone" />
+
+                            <span asp-validation-for="EmpMob"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="mb-3">
+                            <label asp-for="EmpDob" class="form-label">
+                                Date of Birth
+                            </label>
+
+                            <input asp-for="EmpDob"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="EmpDob"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="mb-3">
+                            <label asp-for="EmpAge" class="form-label">
+                                Age
+                            </label>
+
+                            <input asp-for="EmpAge"
+                                   type="number"
+                                   class="form-control"
+                                   placeholder="Enter age" />
+
+                            <span asp-validation-for="EmpAge"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="mb-4">
+                            <label asp-for="EmpGender" class="form-label">
+                                Gender
+                            </label>
+
+                            <select asp-for="EmpGender" class="form-select">
+                                <option value="">-- Select Gender --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <span asp-validation-for="EmpGender"
+                                  class="text-danger"></span>
+                        </div>
+                        <!-- Role -->
+                        <div class="mb-4">
+                            <label asp-for="EmpRole" class="form-label">
+                                Role
+                            </label>
+
+                            <select asp-for="EmpRole" class="form-select">
+                                <option value="">-- Select Role --</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Intern">Intern</option>
+                            </select>
+
+                            <span asp-validation-for="EmpRole"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Update User
+                            </button>
+
+                            <a asp-action="Details"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

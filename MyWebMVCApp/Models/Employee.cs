@@ -1,0 +1,21 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace MyWebMVCApp.Models
+{
+    [Table("Employees")]
+    public class Employee
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; } = string.Empty;
+
+        public string Email { get; set; } = string.Empty;
+
+        public string Department { get; set; } = string.Empty;
+
+        public string Designation { get; set; } = string.Empty;
+
+        public decimal Salary { get; set; }
+    }
+}

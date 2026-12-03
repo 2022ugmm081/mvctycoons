@@ -1,0 +1,127 @@
+﻿@model DataAccessLibrary.Models.User
+
+@{
+    ViewData["Title"] = "Find User";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- Search User -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Find User</h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Details" method="get">
+
+                        <div class="mb-3">
+                            <label for="id" class="form-label">
+                                Enter User ID
+                            </label>
+
+                            <input type="number"
+                                   name="id"
+                                   id="id"
+                                   class="form-control"
+                                   placeholder="Enter User ID"
+                                   required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Search
+                        </button>
+                        
+
+                    </form>
+                </div>
+                <div class="card-body">                
+                    <a asp-action="Create" asp-controller="UserOps" ><button type="submit" class="btn btn-primary">
+                            Create New User
+                        </button>
+                    </a>
+                </div>
+                <div class="card-body">
+                    <a asp-action="Login" asp-controller="UserOps"">
+                        <button type="submit" class="btn btn-primary">
+                            Login User
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            @if (Model != null)
+            {
+                <!-- User Details -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">User Details</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold">
+                                User ID
+                            </div>
+                            <div class="col-7">
+                                @Model.UserID
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold">
+                                Name
+                            </div>
+                            <div class="col-7">
+                                @Model.Name
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold">
+                                Email
+                            </div>
+                            <div class="col-7">
+                                @Model.Email
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold">
+                                Date of Birth
+                            </div>
+                            <div class="col-7">
+                                @Model.Dob.ToString("dd-MM-yyyy")
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold">
+                                Age
+                            </div>
+                            <div class="col-7">
+                                @Model.Age
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-5 fw-bold">
+                                Gender
+                            </div>
+                            <div class="col-7">
+                                @Model.Gender
+                            </div>
+                        </div>
+                        <a asp-route-id="@Model.UserID" asp-action="Edit" asp-controller="UserOps"> <button type="submit" class="btn-primary">Update</button></a>
+                        <a asp-route-id="@Model.UserID" asp-action="Delete" asp-controller="UserOps"><button type="submit" class="btn-primary">Delete</button></a>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

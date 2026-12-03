@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ClassLibrary1/ClassLibrary1.csproj" Id="bbc167e6-6423-46a2-bc93-b6cb27f4cfe5" />
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" Id="a2a7168c-cc37-4434-9297-52d83be3630b" />
+  <Project Path="ConsoleAppFDETycoons/ConsoleAppFDETycoons.csproj" />
+  <Project Path="ReqnrollProjectBDD/ReqnrollProjectBDD.csproj" Id="c54b32eb-b5dd-468e-8369-5221176c9f9a" />
+  <Project Path="TestProjectTycoons/TestProjectTycoons.csproj" Id="b6e3a529-706e-44fd-859c-4fa0690e27f5" />
+  <Project Path="XUnitTestProject/XUnitTestProject.csproj" Id="e1525f45-23ed-442d-ab5b-6ba48d24ed71" />
+</Solution>

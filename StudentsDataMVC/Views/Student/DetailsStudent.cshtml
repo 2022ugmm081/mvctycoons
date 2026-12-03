@@ -1,0 +1,10 @@
+﻿@model StudentsDataMVC.Models.StudentModel
+
+<h2>Student Details</h2>
+
+<p><strong>Roll No:</strong> @Model.roll</p>
+<p><strong>Name:</strong> @Model.name</p>
+<p><strong>Gender:</strong> @Model.gender</p>
+<p><strong>Email:</strong> @Model.email</p>
+
+<a asp-action="GetStudent" class="btn btn-secondary">Back</a>

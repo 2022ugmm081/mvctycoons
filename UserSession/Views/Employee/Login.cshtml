@@ -1,0 +1,85 @@
+﻿@model UserSession.Models.LoginUI
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Employee Login</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-controller="Employee"
+                          asp-action="Login"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="EmpEmail"
+                                   class="form-label">
+                                Email
+                            </label>
+
+                            <input asp-for="EmpEmail"
+                                   class="form-control"
+                                   type="email"
+                                   placeholder="Enter your email" />
+
+                            <span asp-validation-for="EmpEmail"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="EmpPassword"
+                                   class="form-label">
+                                Password
+                            </label>
+
+                            <input asp-for="EmpPassword"
+                                   class="form-control"
+                                   type="password"
+                                   placeholder="Enter your password" />
+
+                            <span asp-validation-for="EmpPassword"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="d-grid mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Login
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

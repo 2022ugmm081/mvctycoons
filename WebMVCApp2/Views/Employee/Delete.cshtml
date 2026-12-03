@@ -1,0 +1,46 @@
+@model WebMVCApp2.Models.EmployeeDto
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h4>Employee</h4>
+<hr />
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="EId" />
+
+    <dl class="row">
+        <dt class="col-sm-2">EId</dt>
+        <dd class="col-sm-10">@Model.EId</dd>
+
+        <dt class="col-sm-2">First Name</dt>
+        <dd class="col-sm-10">@Model.FName</dd>
+
+        <dt class="col-sm-2">Last Name</dt>
+        <dd class="col-sm-10">@Model.LName</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Email</dd>
+
+        <dt class="col-sm-2">Role</dt>
+        <dd class="col-sm-10">@Model.Role</dd>
+
+        <dt class="col-sm-2">Department Id</dt>
+        <dd class="col-sm-10">@Model.DId</dd>
+
+        <dt class="col-sm-2">Salary</dt>
+        <dd class="col-sm-10">@Model.Salary</dd>
+
+        <dt class="col-sm-2">Hire Date</dt>
+        <dd class="col-sm-10">@Model.HireDate.ToString("yyyy-MM-dd")</dd>
+    </dl>
+
+    <div class="form-group">
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+
+</form>

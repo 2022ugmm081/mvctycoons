@@ -1,0 +1,167 @@
+﻿@model UserSessionClass.Models.Employee
+
+@{
+    ViewData["Title"] = "Manager Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body bg-success text-white rounded">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h2 class="mb-1">Manager Dashboard</h2>
+
+                    <p class="mb-0">
+                        Welcome, @Model.EmpFName @Model.EmpLName
+                    </p>
+                </div>
+
+                <span class="badge bg-light text-success fs-6">
+                    MANAGER
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Manager Cards -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-5 text-primary mb-3">
+                        👥
+                    </div>
+
+                    <h5>My Team</h5>
+
+                    <p class="text-muted">
+                        View your team members
+                    </p>
+
+                    <a asp-action="MyTeam"
+                       asp-controller="Employee"
+                       class="btn btn-primary">
+                        View Team
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-5 text-warning mb-3">
+                        📋
+                    </div>
+
+                    <h5>Team Reports</h5>
+
+                    <p class="text-muted">
+                        View team information
+                    </p>
+
+                    <a href="#" class="btn btn-warning">
+                        View Reports
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-5 text-info mb-3">
+                        👤
+                    </div>
+
+                    <h5>My Profile</h5>
+
+                    <p class="text-muted">
+                        View and update your profile
+                    </p>
+
+                    <a asp-action="Details"
+                       asp-controller="Employee"
+                       asp-route-email="@Model.EmpEmail"
+                       class="btn btn-info text-white">
+                        My Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Manager Information -->
+    <div class="card shadow-sm border-0 mt-4">
+
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Manager Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <strong>Employee ID</strong>
+                    <p>@Model.EmpId</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Email</strong>
+                    <p>@Model.EmpEmail</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Role</strong>
+                    <p>
+                        <span class="badge bg-success">
+                            @Model.EmpRole
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+            <a asp-action="Logout"
+               asp-controller="Employee"
+               class="btn btn-secondary">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

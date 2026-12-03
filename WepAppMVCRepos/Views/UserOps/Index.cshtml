@@ -1,0 +1,47 @@
+﻿@model List<UserModel>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">User List</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Age</th>
+                <th>Gender</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.UserID</td>
+                        <td>@user.Name</td>
+                        <td>@user.Email</td>
+                        <td>@user.Dob.ToString("dd-MM-yyyy")</td>
+                        <td>@user.Age</td>
+                        <td>@user.Gender</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No users found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

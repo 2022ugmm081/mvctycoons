@@ -1,0 +1,10 @@
+﻿<h2>Shopping Cart</h2>
+@if (ViewBag.Product != null)
+{
+    <h3>Product:@ViewBag.Product</h3>
+}
+else
+{
+    <p>Your Cart is Empty</p>
+}
+<a asp-action="Logout" asp-controller="Cart" class="btn btn-primary">Logout</a>
